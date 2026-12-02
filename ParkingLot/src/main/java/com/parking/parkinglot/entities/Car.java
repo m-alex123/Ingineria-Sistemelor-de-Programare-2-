@@ -1,13 +1,6 @@
 package com.parking.parkinglot.entities;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 
 @Entity
 @Table(name = "car")
@@ -48,4 +41,12 @@ public class Car {
     public Long getId() {return this.id;}
 
     public void setId(Long id) {this.id = id;}
+
+    @OneToOne(mappedBy = "car", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    private CarPhoto photo;
+
+    public CarPhoto getPhoto() {return photo;}
+
+    public void setPhoto(CarPhoto photo) {this.photo = photo;}
+
 }
